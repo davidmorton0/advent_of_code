@@ -6,12 +6,17 @@ RSpec.describe Outputer do
   subject { described_class.new(processed_data) }
 
   let(:processed_data) do
-    [127]
+    {
+      problem_number: 127,
+      lowest_in_range: 2,
+      highest_in_range: 3
+    }
   end
 
   let(:expected_response) do
     <<~MESSAGE
-      problem numbers: 127
+      problem number: 127
+      encrytion weakness: 5
     MESSAGE
   end
 

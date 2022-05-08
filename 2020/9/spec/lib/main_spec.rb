@@ -3,7 +3,7 @@
 require 'spec_helper'
 
 RSpec.describe Main do
-  subject { described_class.new('input.txt').call }
+  subject { described_class.new('input.txt', 5).call }
 
   let(:file_importer_double) { instance_double(FileImporter) }
   let(:processor_double) { instance_double(Processor) }

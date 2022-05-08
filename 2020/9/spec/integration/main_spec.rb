@@ -3,13 +3,16 @@
 require 'spec_helper'
 
 RSpec.describe Main do
-  subject { described_class.new(filename).call }
+  subject { described_class.new(filename, preamble_length).call }
 
   context 'when testing the test file' do
     let(:filename) { 'test_1.txt' }
+    let(:preamble_length) { 5 }
+
     let(:result) do
       <<~RESULT
-        problem numbers: 127
+        problem number: 127
+        encrytion weakness: 62
       RESULT
     end
 
@@ -21,9 +24,12 @@ RSpec.describe Main do
 
   context 'when testing the input file' do
     let(:filename) { 'input.txt' }
+    let(:preamble_length) { 25 }
+
     let(:result) do
       <<~RESULT
-        problem numbers: 127
+        problem number: 530627549
+        encrytion weakness: 77730285
       RESULT
     end
 

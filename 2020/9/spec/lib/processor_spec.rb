@@ -14,7 +14,13 @@ RSpec.describe Processor do
     }
   end
 
-  let(:result) { [127] }
+  let(:result) do
+    {
+      problem_number: 127,
+      lowest_in_range: 15,
+      highest_in_range: 47
+    }
+  end
 
   context 'when data is provided' do
     it 'processes the data' do

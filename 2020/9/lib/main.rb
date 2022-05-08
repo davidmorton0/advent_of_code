@@ -3,10 +3,10 @@
 class Main
 
   KEY = 0
-  PREAMBLE_LENGTH = 25
 
-  def initialize(filename)
+  def initialize(filename, preamble_length)
     @filename = filename
+    @preamble_length = preamble_length
     set_dependencies
   end
 
@@ -18,10 +18,10 @@ class Main
 
   private
 
-  attr_reader :data, :filename, :processed_data, :file_importer, :outputer, :processor
+  attr_reader :data, :filename, :processed_data, :file_importer, :outputer, :processor, :preamble_length
 
   def import_data
-    @data = file_importer.new(filename: filename, preamble_length: PREAMBLE_LENGTH).call
+    @data = file_importer.new(filename: filename, preamble_length: preamble_length).call
   end
 
   def process_data
