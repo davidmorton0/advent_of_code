@@ -35,7 +35,7 @@ class Solve:
     def solve_b(self, filename):
         self.load_input(filename)
         while self.check_ingredients_range():
-            print(self.ingredients_ranges)
+            pass
         print(sum([(y + 1) - x for x, y in self.ingredients_ranges]))
 
 
@@ -44,7 +44,6 @@ class Solve:
         for n, [range_start, range_end] in enumerate(self.ingredients_ranges):
             for m, [check_range_start, check_range_end] in enumerate(self.ingredients_ranges):
                 if n != m and ((range_start >= check_range_start and range_start <= check_range_end) or (range_end >= check_range_start and range_end <= check_range_end)):
-                    print([range_start, range_end], [check_range_start, check_range_end])
                     self.ingredients_ranges[n] = [min(range_start, check_range_start), max(range_end, check_range_end)]
                     self.ingredients_ranges.pop(m)
                     return True
@@ -53,9 +52,11 @@ class Solve:
 
 
 start_time = time.time()
-# Solve().solve_a('example.txt')
-# Solve().solve_a('input.txt')
-print("\n")
-# Solve().solve_b('example.txt')
+Solve().solve_a('example.txt')
+Solve().solve_a('input.txt')
+Solve().solve_a('input_2.txt')
+print("---")
+Solve().solve_b('example.txt')
 Solve().solve_b('input.txt')
+Solve().solve_b('input_2.txt')
 print("--- %s seconds ---" % (time.time() - start_time))

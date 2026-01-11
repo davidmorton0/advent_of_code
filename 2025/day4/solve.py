@@ -32,7 +32,8 @@ class Solve:
     def solve_b(self, filename):
         self.load_input(filename)
         while self.remove_rolls() > 0:
-            print(self.total_rolls_removed)
+            pass
+        print(self.total_rolls_removed)
 
     def remove_rolls(self):
         rolls_removed = 0
@@ -50,7 +51,6 @@ class Solve:
 
 
     def is_roll_accessible(self, x, y):
-        # print("checking", [x, y])
         places_to_check = [
             [x + 1, y + 1],
             [x, y + 1],
@@ -62,24 +62,21 @@ class Solve:
             [x - 1, y - 1],
         ]
         nearby_rolls = 0
-        # print(places_to_check)
         for check_x, check_y in places_to_check:
             if check_x >= 0 and check_x < self.grid_width and check_y >= 0 and check_y < self.grid_height:
-                # print("checking for roll in", [check_x, check_y])
                 if self.grid[check_y][check_x] == "@":
                     nearby_rolls += 1
-                    # print(nearby_rolls)
                     if nearby_rolls >= 4:
-                        # print("not accessible")
                         return False
-        # print("accessible")
         return True
 
 
 start_time = time.time()
-# Solve().solve_a('example.txt')
-# Solve().solve_a('input.txt')
-print("\n")
+Solve().solve_a('example.txt')
+Solve().solve_a('input.txt')
+Solve().solve_a('input_2.txt')
+print("---")
 Solve().solve_b('example.txt')
 Solve().solve_b('input.txt')
+Solve().solve_b('input_2.txt')
 print("--- %s seconds ---" % (time.time() - start_time))

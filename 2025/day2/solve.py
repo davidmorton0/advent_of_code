@@ -28,7 +28,6 @@ class Solve:
                     end = str(n)[int(length/2):]
                     if start == end:
                         self.invalid_ids.append(n)
-        # print(self.invalid_ids)
         print(sum(self.invalid_ids))
 
 
@@ -58,9 +57,11 @@ class Solve:
 
 
 start_time = time.time()
-# Solve().solve_a('example.txt')
-# Solve().solve_a('input.txt')
-print("\n")
+Solve().solve_a('example.txt')
+Solve().solve_a('input.txt')
+Solve().solve_a('input_2.txt')
+print("---")
 Solve().solve_b('example.txt')
 Solve().solve_b('input.txt')
+Solve().solve_b('input_2.txt')
 print("--- %s seconds ---" % (time.time() - start_time))

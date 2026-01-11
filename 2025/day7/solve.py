@@ -15,7 +15,6 @@ class Solve:
         self.width = len(input[0])
         self.height = len(input)
         self.start_position = input[0].index("S")
-        print(self.width, self.height, self.start_position)
 
     def solve_a(self, filename):
         input = self.load_input(filename)
@@ -24,8 +23,6 @@ class Solve:
         for line in input[2::2]:
             splitters = self.find_splitters(line)
             self.calculate_new_beams(splitters)
-            print(self.beam_splits)
-        print(self.beams)
         print(self.beam_splits)
     
     def find_splitters(self, row):
@@ -60,7 +57,6 @@ class Solve:
         self.beams.append(beams)
     
     def merge_beams(self, n, beams, beam):
-        print(n, beams, beam)
         beam_locations = [b[0] for b in beams] 
         if beam[0] in beam_locations:
             current_beam_location = beam_locations.index(beam[0])
@@ -68,32 +64,26 @@ class Solve:
             beams[current_beam_location] = [current_beam, current_count + beam[1]]
         else:
             beams.append([beam[0], beam[1]])
-        print(n, beams, beam)
         
 
     def solve_b(self, filename):
         input = self.load_input(filename)
         self.set_puzzle_parameters(input)
         self.beams = [[[self.start_position, 1]]]
-        print(self.beams)
         for line in input[2::2]:
             splitters = self.find_splitters(line)
             self.calculate_new_beams_b(splitters)
-            print(self.beams[-1])
-        print(self.beam_splits)
         total = sum([b[1] for b in self.beams[-1]])
         print(total)
 
-
-
-
-
 start_time = time.time()
-# Solve().solve_a('example.txt')
-# Solve().solve_a('input.txt')
-# Solve().solve_a('input_2.txt')
-print("\n")
+print("Part A")
+Solve().solve_a('example.txt')
+Solve().solve_a('input.txt')
+Solve().solve_a('input_2.txt')
+print("----------------")
+print("Part B")
 Solve().solve_b('example.txt')
 Solve().solve_b('input.txt')
-# Solve().solve_b('input_2.txt')
+Solve().solve_b('input_2.txt')
 print("--- %s seconds ---" % (time.time() - start_time))
