@@ -35,7 +35,6 @@ class Solve:
                     zeros_passed += abs(floor(finish / 100)) - 1
                 else:
                     zeros_passed += abs(floor((finish - 1) / 100))
-            # print(f"{result["start"]}, {direction}{number}, {finish}, {self.dial_position} {zeros_passed}")
 
         print(zeros_passed)
 
