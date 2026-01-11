@@ -20,7 +20,7 @@ class Solve:
             if self.dial_position == 0:
                 number_of_zeros_landed_on += 1
 
-        print("\n", f"{number_of_zeros_landed_on}")
+        print(f"{number_of_zeros_landed_on}")
 
     def solve_b(self, filename):
         zeros_passed = 0
@@ -35,7 +35,6 @@ class Solve:
                     zeros_passed += abs(floor(finish / 100)) - 1
                 else:
                     zeros_passed += abs(floor((finish - 1) / 100))
-            # print(f"{result["start"]}, {direction}{number}, {finish}, {self.dial_position} {zeros_passed}")
 
         print(zeros_passed)
 
@@ -55,7 +54,9 @@ class Solve:
 start_time = time.time()
 Solve().solve_a('example.txt')
 Solve().solve_a('input.txt')
-print("\n")
+Solve().solve_a('input_2.txt')
+print("---")
 Solve().solve_b('example.txt')
 Solve().solve_b('input.txt')
+Solve().solve_b('input_2.txt')
 print("--- %s seconds ---" % (time.time() - start_time))

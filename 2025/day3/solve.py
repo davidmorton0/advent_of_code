@@ -28,9 +28,7 @@ class Solve:
                 second_possibility = max_value * 10 + max(battery_bank[(index + 1):])
             else:
                 second_possibility = 0
-            print(max_value, index, len(battery_bank), first_possibility, second_possibility)
             total_joltage += max(first_possibility, second_possibility)
-        print(input)
         print(total_joltage)
 
 
@@ -42,33 +40,22 @@ class Solve:
             selected_batteries = []
             batteries_for_selection = battery_bank
             for n in range(0, 11):
-                print(batteries_for_selection)
-                print(batteries_for_selection[0:-11+n])
                 selected_battery = max(batteries_for_selection[0:-11 + n])
                 selected_batteries.append(selected_battery)
                 i = batteries_for_selection.index(selected_battery)
-                print("selected:", selected_batteries, "index", i)
                 batteries_for_selection = batteries_for_selection[i+1:]
-                print(batteries_for_selection)
-                print("\n")
 
             selected_batteries.append(max(batteries_for_selection))
-            print(selected_batteries)
             val = int(''.join([str(s) for s in selected_batteries]))
-            print(val)
             total_joltage += val
         print(total_joltage)
 
-
-
-
-
-
-
 start_time = time.time()
-# Solve().solve_a('example.txt')
-# Solve().solve_a('input.txt')
-print("\n")
+Solve().solve_a('example.txt')
+Solve().solve_a('input.txt')
+Solve().solve_a('input_2.txt')
+print("---")
 Solve().solve_b('example.txt')
 Solve().solve_b('input.txt')
+Solve().solve_b('input_2.txt')
 print("--- %s seconds ---" % (time.time() - start_time))
